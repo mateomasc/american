@@ -38,9 +38,13 @@ app.use(function(req, res, next) {
 const portNum = process.env.PORT || 3000;
 
 // Start our server and tests!
-app.listen(portNum, () => {
-  console.log(`Listening on port ${portNum}`);
-  if (process.env.NODE_ENV==='test') {
+if (process.env.NODE_ENV !== 'test') {
+  app.listen(portNum, () => {
+    console.log(`Listening on port ${portNum}`);
+  });
+} else {
+  app.listen(portNum, () => {
+    console.log(`Listening on port ${portNum}`);
     console.log('Running Tests...');
     setTimeout(function () {
       try {
@@ -50,7 +54,7 @@ app.listen(portNum, () => {
         console.error(error);
       }
     }, 1500);
-  }
-});
+  });
+}
 
 module.exports = app; // For testing
